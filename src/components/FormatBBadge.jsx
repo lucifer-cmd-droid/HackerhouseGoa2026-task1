@@ -1,70 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, Share2, Copy, RefreshCw, Check, User, Code, Award, Hash, Palette, Shuffle, Move } from 'lucide-react';
+import { Download, Share2, Copy, RefreshCw, Check, User, Code, Hash, Award } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { renderFormatBCanvas } from '../utils/canvasRenderer';
 import { getRandomTitle, SAMPLE_STACKS, generateBadgeId } from '../utils/cyberTitles';
 
-export function FormatBBadge({
-  imageSrc,
-  zoom,
-  panX,
-  panY,
-  onPanChange,
-  onTriggerLoading
-}) {
+export function FormatBBadge({ onTriggerLoading }) {
   const canvasRef = useRef(null);
-  
-  // Inputs state with Student Founder / CEO default
-  const [name, setName] = useState('Selvamani');
-  const [stack, setStack] = useState('CyberSecurity / Python');
-  const [title, setTitle] = useState('Vikselora CEO');
-  const [badgeId, setBadgeId] = useState(() => generateBadgeId());
-  const [theme, setTheme] = useState('teal');
-  
-  const [copied, setCopied] = useState(false);
-  const [isMouseDown, setIsMouseDown] = useState(false);
-  const dragStartRef = useRef({ x: 0, y: 0, startPanX: 0, startPanY: 0 });
 
-  // Render canvas on state updates
+  const [name, setName] = useState('Selvamani');
+  const [stack, setStack] = useState('AI Researcher // Rust');
+  const [title, setTitle] = useState('Student Founder & AI Researcher');
+  const [badgeId, setBadgeId] = useState(() => generateBadgeId());
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
+    renderFormatBCanvas(canvas, null, { name, stack, title, badgeId });
+  }, [name, stack, title, badgeId]);
 
-    if (imageSrc) {
-      img.src = imageSrc;
-      img.onload = () => {
-        renderFormatBCanvas(canvas, img, { name, stack, title, badgeId, zoom, panX, panY, theme });
-      };
-    } else {
-      renderFormatBCanvas(canvas, null, { name, stack, title, badgeId, zoom, panX, panY, theme });
-    }
-  }, [imageSrc, name, stack, title, badgeId, zoom, panX, panY, theme]);
-
-  // Interactive mouse / touch drag to pan
-  const handleMouseDown = (e) => {
-    setIsMouseDown(true);
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    dragStartRef.current = { x: clientX, y: clientY, startPanX: panX, startPanY: panY };
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isMouseDown) return;
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    const dx = clientX - dragStartRef.current.x;
-    const dy = clientY - dragStartRef.current.y;
-    onPanChange(dragStartRef.current.startPanX + dx * 2, dragStartRef.current.startPanY + dy * 2);
-  };
-
-  const handleMouseUp = () => {
-    setIsMouseDown(false);
-  };
-
-  // Title Shuffle Handler (Strictly NO Emojis)
   const handleShuffleTitle = () => {
     const newTitle = getRandomTitle(title);
     setTitle(newTitle);
@@ -74,29 +29,27 @@ export function FormatBBadge({
     setBadgeId(generateBadgeId());
   };
 
-  // Instant High-Res PNG Card Download (1200x630px)
   const handleDownload = () => {
-    onTriggerLoading("Building 1200x630 Official ID Card...");
+    onTriggerLoading('Building 1200x630 Vintage Badge...');
     setTimeout(() => {
       const canvas = canvasRef.current;
       if (!canvas) return;
 
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
-      link.download = `HH_Goa_2026_Badge_${name.replace(/\s+/g, '_')}.png`;
+      link.download = `HH_Goa_2026_Vintage_Badge_${name.replace(/\s+/g, '_')}.png`;
       link.href = dataUrl;
       link.click();
 
       confetti({
-        particleCount: 100,
-        spread: 90,
-        origin: { y: 0.5 },
-        colors: ['#14b8a6', '#a855f7', '#ec4899', '#eab308']
+        particleCount: 90,
+        spread: 80,
+        origin: { y: 0.52 },
+        colors: ['#d6a84b', '#c85f4d', '#6c8c38', '#f6e6b2']
       });
     }, 400);
   };
 
-  // Copy Image to Clipboard
   const handleCopyClipboard = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -116,187 +69,132 @@ export function FormatBBadge({
     }
   };
 
-  // Share to X Intent (Strictly NO Emojis)
   const handleShareToX = () => {
-    const text = encodeURIComponent("Got my official badge for HH Goa 2026! Let's ship some code. #FrameInGoa");
+    const text = encodeURIComponent("Just created my HH Goa 2026 vintage badge! #FrameInGoa");
     const url = `https://twitter.com/intent/tweet?text=${text}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="flex flex-col gap-5 p-5 glass-panel rounded-2xl border border-white/10 shadow-glass">
-      
-      {/* Component Header */}
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-5 p-5 vintage-panel rounded-2xl border border-[#78623f]/20 shadow-[0_24px_120px_rgba(38,28,8,0.18)]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <span className="text-[11px] font-mono text-[#a855f7] uppercase tracking-widest block mb-0.5">
-            Format B // Event Badge
+          <span className="text-[11px] font-mono text-[#8b683d] uppercase tracking-[0.22em] block mb-1">
+            Format B // Vintage Postcard Badge
           </span>
-          <h2 className="text-lg font-bold font-display text-white">
-            Builder ID Card Generator
+          <h2 className="text-xl sm:text-2xl font-display font-bold text-[#2e2f23]">
+            Goa Tropical Postcard Generator
           </h2>
         </div>
-        <span className="text-xs font-mono text-gray-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
-          1200 x 630px
-        </span>
+        <div className="rounded-full bg-[#fff4d5]/90 px-3 py-1 border border-[#d0b56a] text-xs font-semibold text-[#423a20]">
+          1200 x 630px • Print-ready
+        </div>
       </div>
 
-      {/* Inputs & Customization Form */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10">
-        
-        {/* Full Name */}
-        <div>
-          <label className="text-xs font-mono text-gray-300 mb-1.5 flex items-center gap-1.5">
-            <User className="w-3.5 h-3.5 text-[#14b8a6]" />
-            Full Name:
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 p-4 rounded-3xl bg-[#fff8eb]/80 border border-[#c7b07c]/25">
+        <div className="space-y-3">
+          <label className="text-xs font-mono uppercase tracking-[0.25em] text-[#5f542f] flex items-center gap-2">
+            <User className="w-3.5 h-3.5 text-[#b35a2a]" />
+            Full Name
           </label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Alex Rivera"
-            className="w-full bg-[#121217] border border-white/10 focus:border-[#14b8a6] rounded-lg px-3 py-2 text-xs font-mono text-white outline-none transition-all"
+            placeholder="Selvamani"
+            className="badge-input"
           />
         </div>
 
-        {/* Primary Stack / Role */}
-        <div>
-          <label className="text-xs font-mono text-gray-300 mb-1.5 flex items-center gap-1.5">
-            <Code className="w-3.5 h-3.5 text-[#a855f7]" />
-            Primary Stack / Role:
+        <div className="space-y-3">
+          <label className="text-xs font-mono uppercase tracking-[0.25em] text-[#5f542f] flex items-center gap-2">
+            <Award className="w-3.5 h-3.5 text-[#c17826]" />
+            Title / Tagline
+          </label>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Student Founder & AI Researcher"
+            className="badge-input"
+          />
+        </div>
+
+        <div className="space-y-3">
+          <label className="text-xs font-mono uppercase tracking-[0.25em] text-[#5f542f] flex items-center gap-2">
+            <Code className="w-3.5 h-3.5 text-[#ba4f78]" />
+            Role / Focus
           </label>
           <input
             type="text"
             value={stack}
             onChange={(e) => setStack(e.target.value)}
-            placeholder="e.g. AI Architect // Rust"
-            className="w-full bg-[#121217] border border-white/10 focus:border-[#a855f7] rounded-lg px-3 py-2 text-xs font-mono text-white outline-none transition-all"
+            placeholder="AI Researcher // Builder"
+            className="badge-input"
           />
         </div>
 
-        {/* Builder Title with Interactive Shuffle Button */}
-        <div className="sm:col-span-2">
-          <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-mono text-gray-300 flex items-center gap-1.5">
-              <Award className="w-3.5 h-3.5 text-purple-400" />
-              Builder Title:
-            </label>
-            <button
-              onClick={handleShuffleTitle}
-              className="flex items-center gap-1.5 text-xs font-mono text-[#a855f7] hover:text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 px-2.5 py-1 rounded-lg border border-purple-500/30 transition-all active:scale-95"
-            >
-              <Shuffle className="w-3.5 h-3.5" />
-              <span>Shuffle</span>
-            </button>
-          </div>
-          
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. Student Founder / CEO"
-            className="w-full bg-[#121217] border border-white/10 focus:border-[#a855f7] rounded-lg px-3 py-2 text-xs font-mono text-purple-300 font-bold outline-none"
-          />
-        </div>
-
-        {/* Quick Preset Stack Chips */}
-        <div className="sm:col-span-2 flex flex-wrap gap-1.5 pt-1">
-          <span className="text-[11px] font-mono text-gray-500 self-center mr-1">Presets:</span>
+        <div className="xl:col-span-3 flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7a6949]">Quick Picks:</span>
           {SAMPLE_STACKS.slice(0, 4).map((s) => (
             <button
               key={s}
               onClick={() => setStack(s)}
-              className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-gray-400 hover:text-teal-300 border border-white/10 transition-colors"
+              className="text-[10px] font-mono uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[#f5e5b6] text-[#5a4534] border border-[#d4bc7b] hover:bg-[#eedb9c] transition"
             >
               {s}
             </button>
           ))}
         </div>
 
-        {/* Badge ID Generator */}
-        <div className="flex items-center justify-between sm:col-span-2 pt-2 border-t border-white/10">
-          <div className="flex items-center gap-2">
-            <Hash className="w-3.5 h-3.5 text-gray-400" />
-            <span className="text-xs font-mono text-gray-400">Badge ID:</span>
-            <span className="text-xs font-mono font-bold text-white bg-white/10 px-2 py-0.5 rounded border border-white/10">
+        <div className="xl:col-span-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-[#d5c292]/40">
+          <div className="space-y-1">
+            <div className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#7c6b45]">Builder ID</div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#fff1c1] px-4 py-2 text-sm font-semibold text-[#5e4b29] border border-[#d6bf79]">
+              <Hash className="w-3.5 h-3.5 text-[#a77d29]" />
               {badgeId}
-            </span>
-            <button
-              onClick={handleRegenerateId}
-              className="p-1 rounded hover:bg-white/10 text-gray-400 hover:text-white"
-              title="Generate new ID"
-            >
-              <RefreshCw className="w-3 h-3" />
-            </button>
+            </div>
           </div>
-        </div>
 
+          <button onClick={handleRegenerateId} className="vintage-button w-full sm:w-auto">
+            <RefreshCw className="w-4 h-4" />
+            Regenerate ID
+          </button>
+        </div>
       </div>
 
-      {/* Live Canvas Preview with Drag-to-Pan */}
-      <div className="relative group flex items-center justify-center p-2 rounded-xl bg-black/40 border border-white/10 overflow-hidden">
+      <div className="relative badge-preview p-5 rounded-[32px] border border-[#af973d]/25 shadow-[0_24px_80px_rgba(69,44,10,0.18)] bg-[#f7ead2]">
         <canvas
           ref={canvasRef}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-          onTouchStart={handleMouseDown}
-          onTouchMove={handleMouseMove}
-          onTouchEnd={handleMouseUp}
-          className="w-full max-w-[560px] aspect-[1200/630] rounded-lg shadow-2xl cursor-grab active:cursor-grabbing transition-transform"
+          className="w-full max-w-[860px] aspect-[1200/630] rounded-[32px] shadow-[0_18px_60px_rgba(0,0,0,0.16)]"
         />
-
-        <div className="absolute top-4 right-4 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-sm border border-white/20 text-[11px] font-mono text-purple-300">
-            <Move className="w-3 h-3 text-[#a855f7]" />
-            Drag to pan avatar
-          </div>
-        </div>
       </div>
 
-      {/* Actions: Download & Share */}
-      <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-        
-        {/* Instant Download Button */}
-        <button
-          onClick={handleDownload}
-          className="w-full sm:flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm font-display flex items-center justify-center gap-2 cyber-button-purple shadow-glow-purple"
-        >
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button onClick={handleDownload} className="vintage-button w-full sm:col-span-2">
           <Download className="w-4 h-4" />
-          Download Builder Card (PNG)
+          Download Vintage Badge
         </button>
 
-        {/* Share to X Button */}
-        <button
-          onClick={handleShareToX}
-          className="w-full sm:w-auto py-3 px-4 rounded-xl font-bold text-xs sm:text-sm font-display flex items-center justify-center gap-2 cyber-button-teal shrink-0"
-        >
+        <button onClick={handleShareToX} className="vintage-button w-full">
           <Share2 className="w-4 h-4" />
           Share to X
         </button>
 
-        {/* Copy Image Button */}
-        <button
-          onClick={handleCopyClipboard}
-          className="w-full sm:w-auto p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white transition-all text-xs font-mono flex items-center justify-center gap-1.5 shrink-0"
-          title="Copy Image to Clipboard"
-        >
+        <button onClick={handleCopyClipboard} className="vintage-button w-full sm:col-span-2">
           {copied ? (
             <>
-              <Check className="w-4 h-4 text-[#14b8a6]" />
-              <span className="text-[#14b8a6]">Copied</span>
+              <Check className="w-4 h-4 text-[#4b3b16]" />
+              Copied
             </>
           ) : (
             <>
               <Copy className="w-4 h-4" />
-              <span>Copy</span>
+              Copy Image
             </>
           )}
         </button>
-
       </div>
-
     </div>
   );
 }
