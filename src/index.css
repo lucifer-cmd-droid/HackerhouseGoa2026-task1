@@ -144,3 +144,278 @@
   box-shadow: 0 8px 24px rgba(15, 56, 30, 0.2);
   transform: translateY(-1px);
 }
+
+.cyber-button-teal {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.22) 0%, rgba(16, 185, 129, 0.18) 100%);
+  color: #ecfdf5;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  transition: all 0.2s ease;
+}
+
+.cyber-button-teal:hover {
+  background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.35);
+}
+
+.cyber-button-purple {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.22) 0%, rgba(236, 72, 153, 0.18) 100%);
+  color: #f8f4ff;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  transition: all 0.2s ease;
+}
+
+.cyber-button-purple:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.35);
+}
+
+.shadow-glow-teal {
+  box-shadow: 0 16px 40px rgba(20, 184, 166, 0.28);
+}
+
+.badge-canvas {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  border-radius: 36px;
+  background: radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.15), transparent 18%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12), transparent 15%),
+    linear-gradient(135deg, #041810 0%, #082620 35%, #0c3624 100%);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  box-shadow: inset 0 0 80px rgba(15, 56, 30, 0.4), 0 20px 80px rgba(0, 0, 0, 0.4);
+}
+
+.badge-canvas__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.badge-canvas__overlay--glow {
+  background: radial-gradient(circle at 10% 20%, rgba(52, 211, 153, 0.14), transparent 23%),
+    radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.1), transparent 22%);
+}
+
+.badge-canvas__overlay--pulse {
+  background-image: linear-gradient(130deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+    linear-gradient(240deg, rgba(52, 211, 153, 0.06) 0%, transparent 25%);
+}
+
+.badge-canvas__header {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.badge-canvas__header-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #e3fdf5;
+  text-transform: uppercase;
+}
+
+.badge-canvas__header-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 10px;
+}
+
+.badge-canvas__content-grid {
+  position: absolute;
+  inset: 160px 40px 100px 40px;
+  display: grid;
+  grid-template-columns: 320px minmax(360px, 1fr) 320px;
+  gap: 24px;
+}
+
+.badge-canvas__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.badge-canvas__panel--left,
+.badge-canvas__panel--right {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 28px;
+}
+
+.badge-canvas__panel--center {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+
+.badge-canvas__avatar-ring {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.16) 0%, transparent 35%);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 60px rgba(255, 255, 255, 0.08);
+}
+
+.badge-canvas__avatar-frame {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 8px solid rgba(52, 211, 153, 0.25);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(168, 85, 247, 0.12));
+}
+
+.badge-canvas__avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+}
+
+.badge-canvas__user-meta {
+  padding: 1.5rem 1.5rem 1.8rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge-canvas__user-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #f8fff7;
+  text-transform: uppercase;
+}
+
+.badge-canvas__user-stack {
+  margin-top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: #c7f4df;
+  text-transform: uppercase;
+}
+
+.badge-canvas__info-card {
+  padding: 26px 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge-canvas__info-card--wide {
+  grid-column: span 2;
+}
+
+.badge-canvas__info-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: #8ef4d3;
+  text-transform: uppercase;
+}
+
+.badge-canvas__info-value {
+  margin-top: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fbfdf8;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.badge-canvas__qr-box {
+  width: 100%;
+  min-height: 280px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.badge-canvas__qr-image {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 22px;
+  background: #ffffff;
+}
+
+.badge-canvas__qr-placeholder {
+  width: 220px;
+  height: 220px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.badge-canvas__qr-caption {
+  margin-top: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #bfe8d8;
+  text-align: center;
+}
+
+.badge-canvas__footer {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.badge-canvas__footer-pill {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.12);
+  color: #d6ffec;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.badge-canvas__footer-text {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1200px) {
+  .badge-canvas {
+    width: 100%;
+    height: auto;
+  }
+}

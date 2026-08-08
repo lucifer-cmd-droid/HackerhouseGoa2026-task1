@@ -147,10 +147,6 @@ export function App() {
             {(activeTab === 'both' || activeTab === 'formatB') && (
               <FormatBBadge
                 imageSrc={imageSrc}
-                zoom={zoom}
-                panX={panX}
-                panY={panY}
-                onPanChange={handlePanChange}
                 onTriggerLoading={triggerLoading}
               />
             )}
