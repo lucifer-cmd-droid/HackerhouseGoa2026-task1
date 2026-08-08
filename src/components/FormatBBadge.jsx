@@ -1,11 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Download, Share2, Copy, RefreshCw, Check, User, Code, Hash, Award } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { renderFormatBCanvas } from '../utils/canvasRenderer';
-import { getRandomTitle, SAMPLE_STACKS, generateBadgeId } from '../utils/cyberTitles';
+import { toPng, toBlob } from 'html-to-image';
+import { BadgeCanvas } from './BadgeCanvas';
+import { SAMPLE_STACKS, generateBadgeId } from '../utils/cyberTitles';
 
 export function FormatBBadge({ onTriggerLoading }) {
-  const canvasRef = useRef(null);
+  const badgeRef = useRef(null);
 
   const [name, setName] = useState('Selvamani');
   const [stack, setStack] = useState('AI Researcher // Rust');
@@ -13,29 +14,23 @@ export function FormatBBadge({ onTriggerLoading }) {
   const [badgeId, setBadgeId] = useState(() => generateBadgeId());
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    renderFormatBCanvas(canvas, null, { name, stack, title, badgeId });
-  }, [name, stack, title, badgeId]);
-
-  const handleShuffleTitle = () => {
-    const newTitle = getRandomTitle(title);
-    setTitle(newTitle);
-  };
-
   const handleRegenerateId = () => {
     setBadgeId(generateBadgeId());
   };
 
-  const handleDownload = () => {
-    onTriggerLoading('Building 1200x630 Vintage Badge...');
-    setTimeout(() => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
+  const handleDownload = async () => {
+    if (!badgeRef.current) return;
 
-      const dataUrl = canvas.toDataURL('image/png');
+    onTriggerLoading('Building 1200x630 Vintage Badge...');
+
+    try {
+      const dataUrl = await toPng(badgeRef.current, {
+        width: 1200,
+        height: 630,
+        pixelRatio: 2,
+        cacheBust: true
+      });
+
       const link = document.createElement('a');
       link.download = `HH_Goa_2026_Vintage_Badge_${name.replace(/\s+/g, '_')}.png`;
       link.href = dataUrl;
@@ -47,30 +42,36 @@ export function FormatBBadge({ onTriggerLoading }) {
         origin: { y: 0.52 },
         colors: ['#d6a84b', '#c85f4d', '#6c8c38', '#f6e6b2']
       });
-    }, 400);
+    } catch (err) {
+      console.warn('Download error:', err);
+    }
   };
 
   const handleCopyClipboard = async () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!badgeRef.current) return;
 
     try {
-      canvas.toBlob(async (blob) => {
-        if (blob) {
-          await navigator.clipboard.write([
-            new ClipboardItem({ [blob.type]: blob })
-          ]);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2500);
-        }
+      const blob = await toBlob(badgeRef.current, {
+        width: 1200,
+        height: 630,
+        pixelRatio: 2,
+        cacheBust: true
       });
+
+      if (blob) {
+        await navigator.clipboard.write([
+          new ClipboardItem({ [blob.type]: blob })
+        ]);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
+      }
     } catch (err) {
-      console.warn('Direct image copy fallback:', err);
+      console.warn('Clipboard copy error:', err);
     }
   };
 
   const handleShareToX = () => {
-    const text = encodeURIComponent("Just created my HH Goa 2026 vintage badge! #FrameInGoa");
+    const text = encodeURIComponent('Just created my HH Goa 2026 vintage badge! #FrameInGoa');
     const url = `https://twitter.com/intent/tweet?text=${text}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -163,17 +164,23 @@ export function FormatBBadge({ onTriggerLoading }) {
         </div>
       </div>
 
-      <div className="relative badge-preview p-5 rounded-[32px] border border-[#af973d]/25 shadow-[0_24px_80px_rgba(69,44,10,0.18)] bg-[#f7ead2]">
-        <canvas
-          ref={canvasRef}
-          className="w-full max-w-[860px] aspect-[1200/630] rounded-[32px] shadow-[0_18px_60px_rgba(0,0,0,0.16)]"
+      <div className="badge-canvas-wrapper mx-auto rounded-[32px] overflow-hidden border border-[#e2d6b5]/80 bg-[#fcfaf2] shadow-[0_18px_60px_rgba(0,0,0,0.16)]">
+        <BadgeCanvas
+          ref={badgeRef}
+          name={name}
+          stack={stack}
+          title={title}
+          badgeId={badgeId}
         />
+      </div>
+      <div className="mt-3 rounded-[24px] border border-[#d9c79e] bg-[#fffaf0] px-5 py-4 text-center text-sm text-[#4e503d] tracking-[0.15em] uppercase shadow-[0_10px_40px_rgba(148,129,85,0.08)]">
+        Export size: 1200 x 630 px • preserves fixed layout and text spacing
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button onClick={handleDownload} className="vintage-button w-full sm:col-span-2">
           <Download className="w-4 h-4" />
-          Download Vintage Badge
+          Download Vintage Postcard
         </button>
 
         <button onClick={handleShareToX} className="vintage-button w-full">
